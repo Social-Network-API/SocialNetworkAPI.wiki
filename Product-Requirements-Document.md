@@ -72,8 +72,25 @@ Development Tools:
 
 Version Control: Git, GitHub
 
----
-Justification:
+
+
+### Justification:
 
 - **Compatibility with REST APIs**: .NET 8 allows for easy creation of RESTful APIs, supporting all HTTP methods and common data formats such as JSON.
 - **Rich Ecosystem**: C# and .NET have a vast ecosystem of libraries and tools that facilitate the integration of advanced functionalities. Example: Entity Framework Core: data access that facilitates interaction with databases, allowing CRUD operations to be performed in a simple and secure manner.
+
+---
+
+### Requisitos:
+
+- Registro de usuarios - se esta pensando en JWT ya que es un estandar para manejar la autenticacion y autorizacion.
+- Ver perfil
+- buscar usuarios
+- todas las validaciones : 
+   - email
+   - mandar un codigo si desea cambiar password
+- Aplicacion - froend:
+  Razones para elegir React:
+
+- Ecosistema rico: Tiene un ecosistema amplio con muchas bibliotecas complementarias, como React Router para la gestión de rutas.
+- Facilidad de integración: Se integra bien con otras bibliotecas y frameworks, lo que te permite combinarlo con tu backend en .NET.
