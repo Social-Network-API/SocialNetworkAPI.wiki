@@ -72,6 +72,7 @@ Development Tools:
 
 Version Control: Git, GitHub
 
+API Documentation: Swagger UI (por ver)
 
 
 ### Justification:
