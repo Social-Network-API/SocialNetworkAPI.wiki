@@ -53,14 +53,23 @@ The API will cover functionality required for a basic social network. Users will
 
 ## **Tech stack**
 Backend:
-Languages: C#
+
+- Languages: C#
+
 Frameworks: .NET 8
+
 Database:
-- Json
+
+- Json o PostgresSQL
+
 Endpoint Testing: 
+
 - Postman, y Insomnia
+
 Development Tools:
+
 - IDE/Code Editor: Visual Studio, JetBrains Rider
+
 Version Control: Git, GitHub
 
 ---
