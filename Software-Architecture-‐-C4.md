@@ -1,4 +1,5 @@
 Base:
+![image](https://github.com/user-attachments/assets/4302e86d-1caa-48e7-9bd0-508395dfb249)
 
 
 workspace "API de Red Social" "Arquitectura del sistema API para una red social (solo backend)" {
