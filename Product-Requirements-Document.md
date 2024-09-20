@@ -25,10 +25,15 @@ The API will cover functionality required for a basic social network. Users will
   - **PUT** `/users/{userId}`: Update user profile.
   - **DELETE** `/users/{userId}`: Delete user profile.
 
+-- falta el login y logout
+-- Proceso de registro: name, email, y password. 
+-- Registro de google, smtp OAth OAuth 2.0
+-- falta endpoint en editar perfil
+
 ### **2. Post Management**
 - **Description**: Provides CRUD operations for user-generated content (posts).
 - **Endpoints**:
-  - **POST** `/posts`: Create a new post.
+  - **POST** `/posts`: Create a new post. -- El que creo el post puede eliminar el post
   - **GET** `/posts/{postId}`: Retrieve a post by ID.
   - **PUT** `/posts/{postId}`: Update a post.
   - **DELETE** `/posts/{postId}`: Delete a post.
@@ -39,8 +44,8 @@ The API will cover functionality required for a basic social network. Users will
 - **Endpoints**:
   - **POST** `/posts/{postId}/comments`: Create a new comment on a post.
   - **GET** `/posts/{postId}/comments`: Retrieve all comments on a post.
-  - **PUT** `/comments/{commentId}`: Update a comment.
-  - **DELETE** `/comments/{commentId}`: Delete a comment.
+  - **PUT** `/comments/{commentId}`: Update a comment. 
+  - **DELETE** `/comments/{commentId}`: Delete a comment. -- El dueño del post puede eliminar comentarios.
 
 ### **4. Like Management**
 - **Description**: Enables users to "like" or "unlike" posts.
@@ -54,13 +59,16 @@ The API will cover functionality required for a basic social network. Users will
 ## **Tech stack**
 Backend:
 
-- Languages: C#
+- Languages: Java
 
-Frameworks: .NET 8
+Frameworks: Sprint Boot
 
 Database:
 
 - Json o PostgresSQL
+- Redundancia de datos, actualizar el diagra con eso, problema: hay un cuello de botella, al tener muchos usuarios y todos los servicios mandan a db, y para evitar saturacion de db, tendremos que replicar db, cosa que si un servicio cae, no interfiere en otro.
+- endpoint del buscador 
+- endpoint del compatir mi post.
 
 Endpoint Testing: 
 
