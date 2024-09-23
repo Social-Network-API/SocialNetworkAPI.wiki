@@ -488,7 +488,7 @@ Endpoint Testing:
 
 Development Tools:
 
-- IDE/Code Editor: Visual Studio, JetBrains Rider
+- IDE/Code Editor: Visual Studio, intelliJ IDEA
 
 Version Control: Git, GitHub
 
