@@ -2,8 +2,7 @@ Base:
 ![image](https://github.com/user-attachments/assets/85378e6c-e9a4-4314-adfd-48ee5d5658f7)
 
 
-
-workspace "API de Red Social" "Arquitectura del sistema API para una red social (solo backend)" {
+workspace "Social Network API" "System architecture for a social network API (backend only)" {
 
     !identifiers hierarchical
 
@@ -11,50 +10,75 @@ workspace "API de Red Social" "Arquitectura del sistema API para una red social 
         user = person "Usuario" "Un usuario que interactúa con la API mediante peticiones HTTP (GET, POST, PUT, DELETE) para gestionar perfiles, publicaciones, comentarios y me gusta."
         admin = person "Administrador" "Administra y modera el contenido de la red social a través de la API."
 
-        apiSystem = softwareSystem "API de Red Social" "Proporciona operaciones CRUD para la red social" {
-            restApi = container "API REST" "ASP.NET Core Web API" "Expone los endpoints que permiten realizar operaciones CRUD (usuarios, publicaciones, comentarios, me gusta)" {
-                userController = component "UserController" "Controlador de Usuarios" "Maneja las peticiones CRUD de usuarios"
-                postController = component "PostController" "Controlador de Publicaciones" "Maneja las peticiones CRUD de publicaciones"
-                commentController = component "CommentController" "Controlador de Comentarios" "Maneja las peticiones CRUD de comentarios"
-                likeController = component "LikeController" "Controlador de Me Gusta" "Maneja las peticiones CRUD de 'me gusta'"
+        webApp = softwareSystem "Web Application" "The frontend application through which users and admins interact with the API."
+        apiSystem = softwareSystem "Social Network API" "Provides CRUD operations for the social network" {
+            restApi = container "REST API" "ASP.NET Core Web API" "Exposes endpoints to perform CRUD operations (users, posts, comments, likes)" {
+                userController = component "UserController" "User Controller" "Handles CRUD requests for users"
+                postController = component "PostController" "Post Controller" "Handles CRUD requests for posts"
+                commentController = component "CommentController" "Comment Controller" "Handles CRUD requests for comments"
+                likeController = component "LikeController" "Like Controller" "Handles CRUD requests for likes"
 
-                userService = component "UserService" "Servicio de Usuarios" "Contiene la lógica de negocio para la gestión de usuarios"
-                postService = component "PostService" "Servicio de Publicaciones" "Contiene la lógica de negocio para la gestión de publicaciones"
-                commentService = component "CommentService" "Servicio de Comentarios" "Contiene la lógica de negocio para la gestión de comentarios"
-                likeService = component "LikeService" "Servicio de Me Gusta" "Contiene la lógica de negocio para la gestión de 'me gusta'"
+                userService = component "UserService" "User Service" "Contains business logic for managing users"
+                postService = component "PostService" "Post Service" "Contains business logic for managing posts"
+                commentService = component "CommentService" "Comment Service" "Contains business logic for managing comments"
+                likeService = component "LikeService" "Like Service" "Contains business logic for managing likes"
             }
-            
-            database = container "Base de Datos" "SQL Server o JSON" "Almacena datos de usuarios, publicaciones, comentarios y me gusta" {
+
+            databasePrimary = container "Primary Database" "PostgreSQL" "Stores data for users, posts, comments, and likes" {
                 tags "Database"
+                description "Primary database with data redundancy."
+            }
+
+            databaseReplica1 = container "Replica Database 1" "PostgreSQL" "Replica of the primary database for redundancy and load balancing." {
+                tags "Database"
+                description "Handles read operations to reduce load on the primary database."
+            }
+            databaseReplica2 = container "Replica Database 2" "PostgreSQL" "Replica of the primary database for redundancy and load balancing." {
+                tags "Database"
+                description "Handles read operations to reduce load on the primary database."
+            }
+            databaseReplica3 = container "Replica Database 3" "PostgreSQL" "Replica of the primary database for redundancy and load balancing." {
+                tags "Database"
+                description "Handles read operations to reduce load on the primary database."
+            }
+            databaseReplica4 = container "Replica Database 4" "PostgreSQL" "Replica of the primary database for redundancy and load balancing." {
+                tags "Database"
+                description "Handles read operations to reduce load on the primary database."
             }
         }
 
-        user -> apiSystem.restApi "Envía peticiones HTTP (CRUD)"
+        user -> webApp "Envía peticiones HTTP (CRUD)"
         admin -> apiSystem.restApi "Administra y modera contenido"
+        webApp -> apiSystem.restApi "Sends HTTP requests (CRUD)"
+        
+        apiSystem.restApi.userController -> apiSystem.restApi.userService "Business logic"
+        apiSystem.restApi.postController -> apiSystem.restApi.postService "Business logic"
+        apiSystem.restApi.commentController -> apiSystem.restApi.commentService "Business logic"
+        apiSystem.restApi.likeController -> apiSystem.restApi.likeService "Business logic"
 
-        apiSystem.restApi.userController -> apiSystem.restApi.userService "Lógica de negocio"
-        apiSystem.restApi.postController -> apiSystem.restApi.postService "Lógica de negocio"
-        apiSystem.restApi.commentController -> apiSystem.restApi.commentService "Lógica de negocio"
-        apiSystem.restApi.likeController -> apiSystem.restApi.likeService "Lógica de negocio"
+        apiSystem.restApi.userService -> apiSystem.databasePrimary "Reads and writes data"
+        apiSystem.restApi.postService -> apiSystem.databasePrimary "Reads and writes data"
+        apiSystem.restApi.commentService -> apiSystem.databasePrimary "Reads and writes data"
+        apiSystem.restApi.likeService -> apiSystem.databasePrimary "Reads and writes data"
 
-        apiSystem.restApi.userService -> apiSystem.database "Lee y escribe datos"
-        apiSystem.restApi.postService -> apiSystem.database "Lee y escribe datos"
-        apiSystem.restApi.commentService -> apiSystem.database "Lee y escribe datos"
-        apiSystem.restApi.likeService -> apiSystem.database "Lee y escribe datos"
+        apiSystem.databasePrimary -> apiSystem.databaseReplica1 "Replicates data for redundancy"
+        apiSystem.databasePrimary -> apiSystem.databaseReplica2 "Replicates data for redundancy"
+        apiSystem.databasePrimary -> apiSystem.databaseReplica3 "Replicates data for redundancy"
+        apiSystem.databasePrimary -> apiSystem.databaseReplica4 "Replicates data for redundancy"
     }
 
     views {
-        systemContext apiSystem "DiagramaContexto" {
+        systemContext apiSystem "context_diagram" {
             include *
             autolayout lr
         }
 
-        container apiSystem "DiagramaContenedores" {
+        container apiSystem "container_diagram" {
             include *
             autolayout lr
         }
 
-        component apiSystem.restApi "DiagramaComponentesAPI" {
+        component apiSystem.restApi "api_components_diagram" {
             include *
             autolayout lr
         }
@@ -80,9 +104,10 @@ workspace "API de Red Social" "Arquitectura del sistema API para una red social 
     }
 
     configuration {
-        scope softwaresystem
+        scope softwareSystem
     }
 }
+
 
 
 [C4](https://structurizr.com/dsl)
