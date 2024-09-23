@@ -13,7 +13,6 @@ To build a RESTful API that allows clients to perform CRUD (Create, Read, Update
 The API will cover functionality required for a basic social network. Users will be able to manage profiles, create and interact with posts, leave comments, and "like" content.
 
 ---
-# ------- POR DEFINIRSE
 ## **Functional Requirements**
 
 Aquí tienes un ejemplo de cada uno de los endpoints que mencionaste, mostrando la estructura esperada para las solicitudes y respuestas:
