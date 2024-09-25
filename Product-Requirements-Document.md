@@ -400,4 +400,27 @@ Aquí tienes un ejemplo de cada uno de los endpoints que mencionaste, mostrando 
     }
     ```
 
+## **Tech stack**
+Backend:
+
+- Languages: Java
+
+Frameworks: Sprint Boot
+
+Database:
+
+- PostgresSQL 
+- Nota: Redundancia de datos, actualizar el diagra con eso, problema: hay un cuello de botella, al tener muchos usuarios y todos los servicios mandan a db, y para evitar saturacion de db, tendremos que replicar db, cosa que si un servicio cae, no interfiere en otro.
+
+Endpoint Testing: 
+
+- Postman, y Insomnia
+
+Development Tools:
+
+- IDE/Code Editor: Visual Studio, intelliJ IDEA
+
+Version Control: Git, GitHub
+
+API Documentation: Swagger UI 
 
