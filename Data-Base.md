@@ -75,5 +75,6 @@ The **Like** table records the likes given by users to posts. Each record associ
 The **Registration** table captures the registration events of users. It links to the user who registered and records the date of registration, which can be useful for analytics and user activity tracking.
 
 ---
-##ER Diagram
+### ER Diagram
+
 ![image](https://github.com/user-attachments/assets/0e0d4ae3-0d64-4e5c-bade-12137abc24ec)
