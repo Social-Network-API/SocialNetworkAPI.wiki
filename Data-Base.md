@@ -1,70 +1,79 @@
-## Tablas Principales
+# Social Network Database Tables
 
-### 1. Tabla `users`
-Almacena la información de los usuarios registrados en la red social.
+## User Table
+| Attribute   | Data Type | Description                                  |
+|-------------|-----------|----------------------------------------------|
+| userID      | int       | Primary Key, unique identifier for each user. |
+| username    | string    | The username chosen by the user.             |
+| password    | string    | The user's password for authentication.       |
+| email       | string    | The email address of the user.                |
 
-| Columna         | Tipo              | Restricciones                              |
-|------------------|-------------------|--------------------------------------------|
-| user_id          | UUID              | PK, Identificador único del usuario       |
-| name             | VARCHAR           | Nombre completo del usuario                |
-| email            | VARCHAR           | UNIQUE, Correo electrónico único          |
-| password         | VARCHAR           | Contraseña encriptada                     |
-| profile_picture   | VARCHAR           | URL de la imagen de perfil                |
-| created_at      | TIMESTAMP         | Fecha de creación de la cuenta            |
-| updated_at      | TIMESTAMP         | Fecha de última actualización de la cuenta |
+### Explanation
+The **User** table stores the essential information for each user in the social network. It contains unique identifiers, authentication details, and basic user information.
 
-### 2. Tabla `posts`
-Almacena la información de las publicaciones hechas por los usuarios.
+---
 
-| Columna         | Tipo              | Restricciones                               |
-|------------------|-------------------|---------------------------------------------|
-| post_id          | UUID              | PK, Identificador único del post            |
-| user_id          | UUID              | FK, Referencias a `users`                  |
-| content          | TEXT              | Contenido del post                          |
-| image_url        | VARCHAR           | URL de la imagen adjunta al post (si la hay) |
-| created_at      | TIMESTAMP         | Fecha de creación del post                  |
-| updated_at      | TIMESTAMP         | Fecha de última modificación del post       |
+## Post Table
+| Attribute   | Data Type | Description                                  |
+|-------------|-----------|----------------------------------------------|
+| postID      | int       | Primary Key, unique identifier for each post. |
+| content     | string    | The text content of the post.                |
+| imageURL    | string    | URL of the image associated with the post (if any). |
+| createdAt   | datetime  | The timestamp when the post was created.    |
 
-### 3. Tabla `comments`
-Almacena los comentarios hechos en las publicaciones.
+### Explanation
+The **Post** table holds the posts made by users. Each post can contain text and an optional image. The `createdAt` attribute records the time of post creation.
 
-| Columna         | Tipo              | Restricciones                               |
-|------------------|-------------------|---------------------------------------------|
-| comment_id       | UUID              | PK, Identificador único del comentario      |
-| post_id          | UUID              | FK, Referencias a `posts`                  |
-| user_id          | UUID              | FK, Referencias a `users`                  |
-| content          | TEXT              | Contenido del comentario                    |
-| created_at      | TIMESTAMP         | Fecha de creación del comentario            |
-| updated_at      | TIMESTAMP         | Fecha de actualización del comentario       |
+---
 
-### 4. Tabla `likes`
-Almacena los "me gusta" que los usuarios dan a las publicaciones.
+## Friendship Table
+| Attribute      | Data Type | Description                                     |
+|----------------|-----------|-------------------------------------------------|
+| friendshipID   | int       | Primary Key, unique identifier for each friendship. |
+| userID1        | int       | Foreign Key, references the first user in the friendship. |
+| userID2        | int       | Foreign Key, references the second user in the friendship. |
 
-| Columna         | Tipo              | Restricciones                               |
-|------------------|-------------------|---------------------------------------------|
-| like_id          | UUID              | PK, Identificador único del "me gusta"     |
-| post_id          | UUID              | FK, Referencias a `posts`                  |
-| user_id          | UUID              | FK, Referencias a `users`                  |
-| created_at      | TIMESTAMP         | Fecha en la que se dio el "me gusta"       |
+### Explanation
+The **Friendship** table tracks the relationships between users. Each record represents a friendship between two users, identified by their user IDs. 
 
-### 5. Tabla `password_resets`
-Maneja los tokens de restablecimiento de contraseñas.
+---
 
-| Columna         | Tipo              | Restricciones                               |
-|------------------|-------------------|---------------------------------------------|
-| reset_id         | UUID              | PK, Identificador único para el token de restablecimiento |
-| user_id          | UUID              | FK, Referencias a `users`                  |
-| token            | VARCHAR           | UNIQUE, Token de restablecimiento generado  |
-| created_at      | TIMESTAMP         | Fecha de creación del token                 |
-| expires_at      | TIMESTAMP         | Fecha de vencimiento del token              |
+## Comment Table
+| Attribute   | Data Type | Description                                  |
+|-------------|-----------|----------------------------------------------|
+| commentID   | int       | Primary Key, unique identifier for each comment. |
+| postID      | int       | Foreign Key, references the post being commented on. |
+| userID      | int       | Foreign Key, references the user who made the comment. |
+| content     | string    | The text content of the comment.              |
+| createdAt   | datetime  | The timestamp when the comment was created.  |
 
-### 6. Tabla `follows`
-Almacena las relaciones de seguimiento entre usuarios.
+### Explanation
+The **Comment** table contains comments made by users on posts. Each comment is linked to a specific post and the user who made the comment. The `createdAt` attribute tracks when the comment was posted.
 
-| Columna         | Tipo              | Restricciones                               |
-|------------------|-------------------|---------------------------------------------|
-| follower_id      | UUID              | FK, Referencias a `users`, Usuario que sigue a otro usuario |
-| followed_id      | UUID              | FK, Referencias a `users`, Usuario que es seguido |
-| created_at      | TIMESTAMP         | Fecha en la que comenzó a seguir al usuario |
+---
 
-![image](https://github.com/user-attachments/assets/d8afebf4-620b-48a7-b201-d19d309e094c)
+## Like Table
+| Attribute   | Data Type | Description                                  |
+|-------------|-----------|----------------------------------------------|
+| likeID      | int       | Primary Key, unique identifier for each like. |
+| postID      | int       | Foreign Key, references the post that was liked. |
+| userID      | int       | Foreign Key, references the user who liked the post. |
+
+### Explanation
+The **Like** table records the likes given by users to posts. Each record associates a user with a post they liked, allowing for tracking of user engagement.
+
+---
+
+## Registration Table
+| Attribute         | Data Type | Description                                  |
+|-------------------|-----------|----------------------------------------------|
+| registrationID    | int       | Primary Key, unique identifier for each registration. |
+| userID            | int       | Foreign Key, references the user being registered. |
+| registrationDate  | datetime  | The timestamp when the user registered.      |
+
+### Explanation
+The **Registration** table captures the registration events of users. It links to the user who registered and records the date of registration, which can be useful for analytics and user activity tracking.
+
+---
+##ER Diagram
+![image](https://github.com/user-attachments/assets/0e0d4ae3-0d64-4e5c-bade-12137abc24ec)
