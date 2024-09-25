@@ -19,7 +19,7 @@
 ### DOD
 
 - User Stories must not have any associated bugs.
-- User Stories must be approved by two reviewers.
+- User Stories must be approved by reviewer.
 - Each U.S. related to an endpoint should be documented by the developer working on.
 - Unit tests.
 
