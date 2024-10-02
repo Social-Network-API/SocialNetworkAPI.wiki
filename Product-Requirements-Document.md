@@ -376,9 +376,75 @@ Aquí tienes un ejemplo de cada uno de los endpoints que mencionaste, mostrando 
     ]
     ```
 
+
+
+
 ---
 
-### **5. Additional Features**
+### **6. Friends Management**
+
+- **POST** `/users/{userId}/follow` - seguir a un usuario.
+  - **Request**:
+    ```json
+       {
+           "followerId": "54321"
+        }
+    ```
+
+  - **Response** (201 Created):
+    ```json
+       {
+          "message": "User followed successfully."
+       }
+    ```
+
+- **DELETE** `/users/{userId}/unfollow` - dejar de seguir a un usuario.
+  - **Request**: 
+    ```json
+     {
+         "followerId": "54321"
+     }
+    ```
+  - **Response** (204 No Content):
+    ```json
+     {
+       "message": "User unfollowed successfully."
+     }
+    ```
+
+- **GET** `/users/{userId}/friends` - obtener la lista de amigos de un usuario.
+  - **Request**: 
+  - **Response** (200 OK):
+    ```json
+    [
+       {
+         "userId": "12345",
+         "name": "John Doe"
+       },
+       {
+        "userId": "67890",
+        "name": "Jane Smith"
+       }
+     ]
+
+    ```
+
+- **GET** `/users/{userId}/likes` - Ver todos los posts en los que el usuario ha dado like.
+  - **Request**: `/users/54321/likes`
+  - **Response** (200 OK):
+    ```json
+    [
+      {
+        "postId": "67890"
+      },
+      {
+        "postId": "67892"
+      }
+    ]
+    ```
+---
+
+### **6. Additional Features**
 
 - **GET** `/search?query={text}` - Buscar usuarios y posts.
   - **Request**: `/search?query=John`
@@ -399,6 +465,7 @@ Aquí tienes un ejemplo de cada uno de los endpoints que mencionaste, mostrando 
       ]
     }
     ```
+
 
 ## **Tech stack**
 Backend:
