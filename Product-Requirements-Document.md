@@ -428,20 +428,6 @@ Aquí tienes un ejemplo de cada uno de los endpoints que mencionaste, mostrando 
      ]
 
     ```
-
-- **GET** `/users/{userId}/likes` - Ver todos los posts en los que el usuario ha dado like.
-  - **Request**: `/users/54321/likes`
-  - **Response** (200 OK):
-    ```json
-    [
-      {
-        "postId": "67890"
-      },
-      {
-        "postId": "67892"
-      }
-    ]
-    ```
 ---
 
 ### **6. Additional Features**
